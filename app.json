@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "模型助手",
+    "slug": "model-assistant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "modelassistant",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F2F2F7",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.luosen.modelassistant",
+      "supportsTablet": false,
+      "infoPlist": {
+        "LSMinimumSystemVersion": "16.4",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        },
+        "NSSupportsLiveActivities": true,
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#F2F2F7",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#000000"
+          }
+        }
+      ],
+      "expo-font",
+      "expo-status-bar",
+      "react-native-live-activity-kit"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "LiveActivityKitWidget",
+                  "bundleIdentifier": "com.luosen.modelassistant.LiveActivityKitWidget"
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "9575baed-87ed-4a98-bf6c-66c3d2cb276a"
+      }
+    },
+    "owner": "sensenluo"
+  }
+}

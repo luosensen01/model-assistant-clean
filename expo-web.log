@@ -1,0 +1,79 @@
+Starting project at G:\model-assistant
+Starting Metro Bundler
+
+Waiting on http://localhost:8091
+
+Logs for your project will appear below.
+Web Bundled 475ms node_modules\expo-router\entry.js (1479 modules)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 44ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 46ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 44ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 44ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 42ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 39ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 41ms node_modules\expo-router\entry.js (1 module)
+Web Bundled 38ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 38ms node_modules\expo-router\entry.js (1 module)
+Web Bundled 39ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 37ms node_modules\expo-router\entry.js (1 module)
+Web Bundled 42ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 34ms node_modules\expo-router\entry.js (1 module)
+Web Bundled 39ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  ERROR  
+
+Code: trend.tsx
+[0m [90m 64 |[39m
+ [90m 65 |[39m   [36mconst[39m anyData [33m=[39m series[33m.[39mlength [33m>=[39m [35m2[39m[33m;[39m
+[31m[1m>[22m[39m[90m 66 |[39m   [36mif[39m ([36mtrue[39m) [36mthrow[39m [36mnew[39m [33mError[39m([32m'AUDIT_TEST_CRASH'[39m)[33m;[39m
+ [90m    |[39m                   [31m[1m^[22m[39m
+ [90m 67 |[39m
+ [90m 68 |[39m
+ [90m 69 |[39m   [36mreturn[39m ([0m
+Call Stack
+  Trend (app\trend.tsx:66:19)
+  Refresh.performReactRefresh (node_modules\expo\build\async-require\setupFastRefresh.js:17:29)
+  RootLayout (app\_layout.tsx:13:7)
+Web Bundled 38ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  ERROR  
+
+Code: trend.tsx
+[0m [90m 64 |[39m
+ [90m 65 |[39m   [36mconst[39m anyData [33m=[39m series[33m.[39mlength [33m>=[39m [35m2[39m[33m;[39m
+[31m[1m>[22m[39m[90m 66 |[39m   [36mif[39m ([36mtrue[39m) [36mthrow[39m [36mnew[39m [33mError[39m([32m'AUDIT_TEST_CRASH'[39m)[33m;[39m
+ [90m    |[39m                   [31m[1m^[22m[39m
+ [90m 67 |[39m
+ [90m 68 |[39m
+ [90m 69 |[39m   [36mreturn[39m ([0m
+Call Stack
+  Trend (app\trend.tsx:66:19)
+  RootLayout (app\_layout.tsx:15:9)
+Web Bundled 37ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 40ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 38ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 37ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 60ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 40ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web Bundled 39ms node_modules\expo-router\entry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
