@@ -26,7 +26,7 @@ import {
   SAMPLE_MS,
   SAMPLE_WINDOW,
 } from './store';
-import { pushLiveActivity, stopLiveActivity } from './LiveActivity';
+import { pushLiveActivity, stopLiveActivity, cleanupStaleActivities } from './LiveActivity';
 
 export interface ConnState {
   status: 'unknown' | 'connecting' | 'online' | 'offline';
@@ -87,8 +87,9 @@ export function MonitorProvider({ children }: { children: React.ReactNode }) {
 
   const appVersion = (Constants.expoConfig?.version ?? '1.0.0') as string;
 
-  // 启动：读本地设置
+  // 启动：读本地设置；并清掉上次强杀残留的灵动岛冻结卡片
   useEffect(() => {
+    cleanupStaleActivities();
     loadConfig().then((c) => {
       cfgRef.current = c;
       setConfigState(c);

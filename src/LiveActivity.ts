@@ -19,6 +19,7 @@ interface LAK {
   startLiveActivity: (o: any) => Promise<any>;
   updateLiveActivity: (o: any) => Promise<any>;
   endLiveActivity: (o?: any) => Promise<any>;
+  endAllLiveActivities: (o?: any) => Promise<any>;
 }
 
 let lak: LAK | null = null;
@@ -89,4 +90,17 @@ export async function stopLiveActivity(): Promise<void> {
     /* 忽略 */
   }
   started = false;
+}
+
+// App 启动时调用：清掉上次被强杀残留的冻结卡片（强杀时收尾代码来不及执行，
+// 卡片由系统托管会留在灵动岛/锁屏上）。endAll 只结束「本 App」创建的活动。
+export async function cleanupStaleActivities(): Promise<void> {
+  const m = load();
+  if (!m || !m.isSupported) return;
+  try {
+    await m.endAllLiveActivities();
+  } catch {
+    /* 忽略：清不掉就留给系统过期策略 */
+  }
+  started = false; // 残留旧卡已全部结束，下次 push 重新 start
 }
