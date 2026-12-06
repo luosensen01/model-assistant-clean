@@ -303,6 +303,9 @@ export function MonitorProvider({ children }: { children: React.ReactNode }) {
     const sub = AppState.addEventListener('change', (s: AppStateStatus) => {
       if (s === 'active') {
         activeRef.current = true;
+        // 回前台：若卡片已被系统回收或用户手动滑掉，endAll 清理后下一轮 push 重开新卡。
+        // 卡片健在时清理也安全：endAll 只是结束本 App 的旧卡，1 秒内新卡即重建。
+        if (Platform.OS === 'ios') cleanupStaleActivities();
         startLoop();
       } else {
         // 只置标志，绝不 clearTimeout：睡眠中的 setTimeout 若被 clear，其 await 的
