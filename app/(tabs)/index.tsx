@@ -74,7 +74,7 @@ export default function Home() {
     setTimeout(() => setRefreshing(false), 600);
   };
 
-  const recentEvents = events.slice(-6).reverse();
+  const recentEvents = events.slice(-5).reverse(); // 首页最多展示 5 条，其余折叠进详情页
 
   // 「较上次」变化（股市详情区样式：▲红 / ▼绿，中国习惯涨红跌绿）
   const delta = useMemo(() => {
@@ -207,17 +207,25 @@ export default function Home() {
           {recentEvents.length === 0 ? (
             <View style={{ padding: 16 }}><Text style={{ color: t.text3, fontSize: 14, textAlign: 'center' }}>还没有推理记录 — 去电脑上跑一次对话</Text></View>
           ) : (
-            recentEvents.map((e, i) => (
-              <React.Fragment key={e.t}>
-                {i > 0 ? <Sep /> : null}
-                <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingHorizontal: 16 }}>
-                  <MonoText style={{ color: t.text2, fontSize: 13, width: 70 }}>{new Date(e.t).toTimeString().slice(0, 8)}</MonoText>
-                  <MonoText style={{ color: t.text, fontSize: 15, flex: 1 }}>{fmtNum(e.tokPerSec, 0)} <Text style={{ color: t.text3, fontSize: 12 }}>tok/s</Text></MonoText>
-                  <MonoText style={{ color: t.text2, fontSize: 13 }}>草稿 <Text style={{ color: t.green }}>{fmtNum(e.draftRate, 0)}%</Text></MonoText>
-                  <MonoText style={{ color: t.text2, fontSize: 13, marginLeft: 10 }}>缓存 <Text style={{ color: t.green }}>{fmtNum(e.cacheRate, 0)}%</Text></MonoText>
-                </View>
-              </React.Fragment>
-            ))
+            <>
+              {recentEvents.map((e, i) => (
+                <React.Fragment key={e.t}>
+                  {i > 0 ? <Sep /> : null}
+                  <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingHorizontal: 16 }}>
+                    <MonoText style={{ color: t.text2, fontSize: 13, width: 70 }}>{new Date(e.t).toTimeString().slice(0, 8)}</MonoText>
+                    <MonoText style={{ color: t.text, fontSize: 15, flex: 1 }}>{fmtNum(e.tokPerSec, 0)} <Text style={{ color: t.text3, fontSize: 12 }}>tok/s</Text></MonoText>
+                    <MonoText style={{ color: t.text2, fontSize: 13 }}>草稿 <Text style={{ color: t.green }}>{fmtNum(e.draftRate, 0)}%</Text></MonoText>
+                    <MonoText style={{ color: t.text2, fontSize: 13, marginLeft: 10 }}>缓存 <Text style={{ color: t.green }}>{fmtNum(e.cacheRate, 0)}%</Text></MonoText>
+                  </View>
+                </React.Fragment>
+              ))}
+              {events.length > 5 ? (
+                <Pressable onPress={() => router.push('/eventlog')} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 44 }}>
+                  <Sep />
+                  <Text style={{ color: t.accent, fontSize: 14 }}>展开全部 {events.length} 条记录 ›</Text>
+                </Pressable>
+              ) : null}
+            </>
           )}
         </View>
 

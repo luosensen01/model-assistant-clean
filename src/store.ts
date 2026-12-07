@@ -84,6 +84,39 @@ export async function appendErrorLog(e: ErrorLogEntry): Promise<ErrorLogEntry[]>
   return list;
 }
 
+// —— 最近走势持久缓存（推理结束事件）——
+// 关 App 不丢；上限 100 条，超了删最旧
+import type { InferenceEvent } from './model';
+
+const EVENTS_KEY = 'ma.events.v1';
+const EVENTS_MAX = 100;
+
+let eventsCache: InferenceEvent[] | null = null;
+
+export async function loadEvents(): Promise<InferenceEvent[]> {
+  if (eventsCache) return eventsCache;
+  try {
+    const raw = await AsyncStorage.getItem(EVENTS_KEY);
+    eventsCache = raw ? (JSON.parse(raw) as InferenceEvent[]) : [];
+  } catch {
+    eventsCache = [];
+  }
+  return eventsCache;
+}
+
+export async function appendEvent(e: InferenceEvent): Promise<InferenceEvent[]> {
+  const list = await loadEvents();
+  list.push(e);
+  if (list.length > EVENTS_MAX) list.splice(0, list.length - EVENTS_MAX);
+  eventsCache = list;
+  try {
+    await AsyncStorage.setItem(EVENTS_KEY, JSON.stringify(list));
+  } catch {
+    // 存储失败不影响主流程
+  }
+  return list;
+}
+
 export function makeLogId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }

@@ -20,6 +20,8 @@ import {
   ServerConfig,
   loadConfig,
   saveConfig,
+  appendEvent,
+  loadEvents,
   appendErrorLog,
   ErrorLogEntry,
   makeLogId,
@@ -87,12 +89,15 @@ export function MonitorProvider({ children }: { children: React.ReactNode }) {
 
   const appVersion = (Constants.expoConfig?.version ?? '1.0.0') as string;
 
-  // 启动：读本地设置；并清掉上次强杀残留的灵动岛冻结卡片
+  // 启动：读本地设置；并清掉上次强杀残留的灵动岛冻结卡片；载入持久化的历史走势
   useEffect(() => {
     cleanupStaleActivities();
     loadConfig().then((c) => {
       cfgRef.current = c;
       setConfigState(c);
+    });
+    loadEvents().then((list) => {
+      if (list.length) setEvents(list);
     });
   }, []);
 
@@ -210,7 +215,9 @@ export function MonitorProvider({ children }: { children: React.ReactNode }) {
         };
         setEvents((prev) => {
           const next = prev.concat(ev);
-          return next.length > 200 ? next.slice(next.length - 200) : next;
+          const trimmed = next.length > 200 ? next.slice(next.length - 200) : next;
+          appendEvent(ev); // 持久缓存（上限 100 条，关 App 不丢）
+          return trimmed;
         });
       }
     } catch (e) {
