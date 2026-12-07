@@ -23,6 +23,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="trend" options={{ title: '趋势', headerShown: true, presentation: 'card' }} />
           <Stack.Screen name="errorlog" options={{ title: '报错日志', headerShown: true, presentation: 'card' }} />
+          <Stack.Screen name="eventlog" options={{ title: '最近走势', headerShown: true, presentation: 'card' }} />
         </Stack>
       </MonitorProvider>
     </GestureHandlerRootView>
