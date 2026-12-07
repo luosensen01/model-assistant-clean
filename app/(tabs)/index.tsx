@@ -116,7 +116,7 @@ export default function Home() {
       >
         {/* Hero 大数字 */}
         <View style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 2, paddingBottom: 14 }}>
-          <Text style={{ color: t.text2, fontSize: 14, marginBottom: 4 }}>生成速度 · 最近一次推理</Text>
+          <Text style={{ color: t.text2, fontSize: 14, marginBottom: 4 }}>生成速度 · 实时</Text>
           {/* 未配置：引导去设置页填服务器地址；已配置：首次进页面灰色转圈骨架；超 2 秒没数：「连接电脑中…」；读不到：「—」 */}
           {notConfigured ? (
             <Pressable onPress={() => router.push('/settings')} style={{ alignSelf: 'flex-start', marginTop: 6 }}>
@@ -139,7 +139,8 @@ export default function Home() {
           ) : (
             <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
               <MonoText style={{ color: t.text, fontSize: 56, lineHeight: 66, letterSpacing: -1 }}>
-                {d && d.tokPerSec !== null ? fmtNum(d.tokPerSec, 0) : '—'}
+                {/* 实时速度：推理中显当前生成速度；空闲显 0（不再保留上一次推理的值） */}
+                {d ? fmtNum(d.liveTokPerSec ?? (d.inferring ? d.tokPerSec : 0), 0) : '—'}
               </MonoText>
               <Text style={{ color: t.text2, fontSize: 17, marginBottom: 12, marginLeft: 8 }}>token/s</Text>
             </View>

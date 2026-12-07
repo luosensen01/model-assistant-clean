@@ -77,3 +77,30 @@ Web Bundled 40ms node_modules\expo-router\entry.js (1 module)
 Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
 Web Bundled 39ms node_modules\expo-router\entry.js (1 module)
 Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  WARN  An error occurred in the <MonitorProvider> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+Web  ERROR  [ReferenceError: loadEvents is not defined] 
+
+Code: MonitorContext.tsx
+[0m [90m  96 |[39m       setConfigState(c)[33m;[39m
+ [90m  97 |[39m     })[33m;[39m
+[31m[1m>[22m[39m[90m  98 |[39m     loadEvents()[33m.[39mthen((list) [33m=>[39m {
+ [90m     |[39m     [31m[1m^[22m[39m
+ [90m  99 |[39m       [36mif[39m (list[33m.[39mlength) setEvents(list)[33m;[39m
+ [90m 100 |[39m     })[33m;[39m
+ [90m 101 |[39m   }[33m,[39m [])[33m;[39m[0m
+Call Stack
+  useEffect$argument_0 (src\MonitorContext.tsx:98:5) 
+
+Code: settings.tsx
+[0m [90m 105 |[39m         [33m<[39m[33mView[39m style[33m=[39m{{ paddingLeft[33m:[39m [35m16[39m[33m,[39m paddingRight[33m:[39m [35m16[39m[33m,[39m marginBottom[33m:[39m [35m16[39m }}[33m>[39m
+ [90m 106 |[39m           [33m<[39m[33mPressable[39m
+[31m[1m>[22m[39m[90m 107 |[39m             onPress[33m=[39m{test}
+ [90m     |[39m                           [31m[1m^[22m[39m
+ [90m 108 |[39m             disabled[33m=[39m{testing}
+ [90m 109 |[39m             style[33m=[39m{{ height[33m:[39m [35m50[39m[33m,[39m borderRadius[33m:[39m [35m12[39m[33m,[39m backgroundColor[33m:[39m t[33m.[39maccent[33m,[39m alignItems[33m:[39m [32m'center'[39m[33m,[39m justifyContent[33m:[39m [32m'center'[39m[33m,[39m opacity[33m:[39m testing [33m?[39m [35m0.6[39m [33m:[39m [35m1[39m }}
+ [90m 110 |[39m           [33m>[39m[0m
+Call Stack
+  Settings (app\(tabs)\settings.tsx:107:27)
