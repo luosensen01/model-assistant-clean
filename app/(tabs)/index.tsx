@@ -312,19 +312,20 @@ function GpuCard({ name, gpu }: { name: string; gpu: any }) {
   const t = useTheme();
   const memUsed = gpu ? fmtGib(gpu.mem_used) : '—';
   const memTotal = gpu ? fmtGib(gpu.mem_total) : '—';
-  const memPct = gpu && gpu.mem_total ? Math.round((gpu.mem_used / gpu.mem_total) * 100) : null;
+  // 进度条绑算力占用（推理时飙高、空闲回落，实时跳动）；显存只留数字
+  const utilPct = gpu && gpu.util != null ? Math.min(100, Math.max(0, Math.round(gpu.util))) : null;
   return (
     <View style={{ marginHorizontal: 16, marginBottom: 16, backgroundColor: t.card, borderRadius: 14, overflow: 'hidden' }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 14, paddingBottom: 8 }}>
         <Text style={{ color: t.text, fontSize: 16, fontWeight: '600', flex: 1 }}>{name}</Text>
-        {memPct !== null ? (
+        {utilPct !== null ? (
           <View style={{ backgroundColor: t.chipBg, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 }}>
-            <MonoText style={{ color: t.accent, fontSize: 12 }}>{memPct}% 在用</MonoText>
+            <MonoText style={{ color: t.accent, fontSize: 12 }}>算力 {utilPct}%</MonoText>
           </View>
         ) : null}
       </View>
       <View style={{ paddingHorizontal: 16, paddingBottom: 10 }}>
-        {memPct !== null ? <ProgressBar pct={memPct} color={t.accent} /> : null}
+        {utilPct !== null ? <ProgressBar pct={utilPct} color={t.accent} /> : null}
       </View>
       <View style={{ flexDirection: 'row', paddingHorizontal: 16, paddingBottom: 14 }}>
         <View style={{ flex: 1.4 }}>
